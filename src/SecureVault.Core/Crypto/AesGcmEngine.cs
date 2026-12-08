@@ -24,7 +24,7 @@ public sealed class AesGcmEngine : IEncryptionEngine
         var ciphertext = new byte[plaintext.Length];
         var tag = new byte[TagSize];
 
-        using var gcm = new AesGcm(key);
+        using var gcm = new AesGcm(key, TagSize);
         gcm.Encrypt(nonce, plaintext, ciphertext, tag, associatedData);
 
         var result = new byte[NonceSize + ciphertext.Length + TagSize];
