@@ -17,8 +17,7 @@ case-by-case basis for severe, actively exploited vulnerabilities.
 
 **Please do not open a public issue for security vulnerabilities.**
 
-Report them privately through:
-  https://github.com/Nortaq-PlayNexus/SecureVault/security/advisories/new
+Report them privately through [GitHub Security Advisories](https://github.com/Nortaq-PlayNexus/SecureVault/security/advisories/new).
 
 Please include:
 
@@ -56,18 +55,10 @@ Out of scope (informational only):
 
 ## Security model
 
-See [docs/security.md](docs/security.md) for the full threat model, key hierarchy,
-and adversarial analysis. In short:
-
-- The vault file contains **no plaintext**; all items are AEAD ciphertext bound to
-  their item id via associated data.
-- The data-encryption key (DEK) never leaves the device and is wrapped by the
-  master key, which is derived on demand with Argon2id (never stored).
-- Every row carries an HMAC-SHA256 integrity tag; the header is covered by its own
-  MAC. Tampering is detected on unlock and surfaces as `TamperDetectedException`.
-- The audit log is hash-chained and append-only, providing tamper-evidence.
-- Sync and backups operate on already-encrypted containers; the remote host and
-  backup media never see plaintext.
+See [docs/security.md](docs/security.md) for the design description, threat model,
+key hierarchy and explicit limitations. These are implementation claims, not an
+independent security certification; verify them against code and tests before
+relying on them.
 
 ## Acknowledgements
 
