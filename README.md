@@ -4,7 +4,7 @@
 
 # SECUREVAULT :: HARDWARE-BACKED PASSWORD MANAGER
 
-**A local-first, hardware-backed password manager for Windows.** AES-256-GCM encryption, Argon2id KDF, TPM-bound unlock, HIBP breach checking, and encrypted sync. No cloud. No account. No telemetry.
+**A local-first, hardware-backed password manager for Windows.** AES-256-GCM encryption, Argon2id KDF, TPM-bound unlock, HIBP breach checking, and encrypted sync. Optional sync uses user-selected storage. Review the security model for the exact data flows and limitations.
 
 <p align="center">
   <img src="https://img.shields.io/badge/STACK-.NET%20WPF-ffc430?style=flat-square&logo=dotnet&logoColor=ffc430&labelColor=0a0e1a" alt="dotnet"/>
@@ -110,7 +110,7 @@ below are rendered from that exact palette.
 
 ## Development
 
-- **Prerequisites**: .NET 6 SDK or later, Windows 10/11.
+- **Prerequisites**:  .NET 10 SDK (LTS), Windows 10/11.
 - **Formatting & style**: [`.editorconfig`](.editorconfig) + `dotnet format`.
   Run `dotnet format SecureVault.sln --verify-no-changes` before pushing.
 - **Tests**: `dotnet test tests/SecureVault.Tests/SecureVault.Tests.csproj`.
