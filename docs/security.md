@@ -10,10 +10,15 @@ cryptography is composed to provide those guarantees.
    before secrets are presented.
 3. **Zero knowledge of the sync/backup host.** The DEK never leaves the device; remote
    storage sees only ciphertext.
-4. **Harvest-now, decrypt-later resistance.** 256-bit keys + AEAD make wholesale post-quantum
-   decryption of exported ciphertext infeasible.
+4. **Quantum-risk qualification.** AES-256-GCM has a substantial symmetric-key security
+   margin against generic quantum search, but this does not make the complete system
+   post-quantum secure. RSA-OAEP-SHA256 and ECDSA P-256 are not post-quantum algorithms.
+   ML-KEM is a roadmap item, not implemented protection.
 5. **Local, private intelligence.** Breach checking, phishing analysis, and "AI" tagging
    never leak secrets or plaintext off the device.
+
+The cryptographic descriptions below are design claims and must be checked against the current
+implementation and test suite. They are not an independent security certification.
 
 ## Assumptions / trust boundary
 
@@ -38,7 +43,7 @@ These assumptions are standard for client-side encryption products and are state
 | T4 | Sync/WebDAV/folder host | Reads the remote container, tampers with it | Container is the encrypted DB; provider cannot see plaintext |
 | T5 | Adversary monitoring the network | Observes breach-check traffic | k-anonymity: only 5 hex chars of SHA-1 leave the device |
 | T6 | Adversary with a stolen device | Recover TPM/DPAPI keys or the master password from the OS | TPM non-exportable keys; DPAPI current-user scope; vault never auto-stores the password |
-| T7 | Future quantum adversary | Harvest ciphertext now, decrypt later | 256-bit keys + AEAD; roadmap adds ML-KEM for the DEK envelope |
+| T7 | Future quantum adversary | Harvests ciphertext now, attempts later decryption | AES-256 offers a symmetric-key margin; RSA/ECDSA key wrapping remains quantum-vulnerable |
 
 ## Key management
 
@@ -59,10 +64,11 @@ integrity   = HKDF(DEK, purpose="securevault/integrity")        [sub-key, domain
 
 ### Hardware keys
 
-- **TPM** (`Microsoft Platform Crypto Provider`): RSA OAEP-SHA256, non-exportable. Used to wrap
-  the DEK so it can only be unwrapped with the TPM present. Blob prefix byte `0x01`.
+- **TPM** (`Microsoft Platform Crypto Provider`): RSA-OAEP-SHA256, non-exportable. This is
+  not post-quantum cryptography. Blob prefix byte `0x01`.
 - **DPAPI** fallback: `ProtectedData.Protect(scope=CurrentUser)`. Blob prefix byte `0x00`.
 - **Passkeys** (`Microsoft Passport KSP`): ECDSA P-256, non-exportable, gated by Windows Hello.
+  ECDSA P-256 is not post-quantum cryptography.
 
 ## Integrity design
 
