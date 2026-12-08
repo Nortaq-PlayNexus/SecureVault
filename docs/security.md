@@ -5,17 +5,15 @@ cryptography is composed to provide those guarantees.
 
 ## Goals
 
-1. **Confidentiality at rest.** A vault file without the master password reveals nothing.
-2. **Integrity & tamper-evidence.** Any modification to the vault (file or rows) is detected
-   before secrets are presented.
-3. **Zero knowledge of the sync/backup host.** The DEK never leaves the device; remote
-   storage sees only ciphertext.
+1. **Confidentiality at rest.** A vault file without the master password is intended to keep vault contents confidential.
+2. **Integrity & tamper-evidence.** Authentication checks are designed to detect modifications before secrets are presented.
+3. **Zero knowledge of the sync/backup host.** The design intends to keep key material local and send encrypted containers to remote storage; verify every code path.
 4. **Quantum-risk qualification.** AES-256-GCM has a substantial symmetric-key security
    margin against generic quantum search, but this does not make the complete system
    post-quantum secure. RSA-OAEP-SHA256 and ECDSA P-256 are not post-quantum algorithms.
    ML-KEM is a roadmap item, not implemented protection.
 5. **Local, private intelligence.** Breach checking, phishing analysis, and "AI" tagging
-   never leak secrets or plaintext off the device.
+   are intended to avoid sending secrets or plaintext off the device; verify all network and logging paths.
 
 The cryptographic descriptions below are design claims and must be checked against the current
 implementation and test suite. They are not an independent security certification.
@@ -30,8 +28,7 @@ protect against:
 - Physical seizure while the vault is unlocked or while the master password is on screen.
 - Malicious hardware backdoors or a malicious BIOS/TPM firmware.
 
-These assumptions are standard for client-side encryption products and are stated in
-`SECURITY.md`.
+These are design boundaries, not proof that every implementation path satisfies them.
 
 ## Threat model
 
