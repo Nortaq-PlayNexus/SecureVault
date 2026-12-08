@@ -5,7 +5,7 @@ Everything you need to build, test, debug, and publish SecureVault.
 ## Prerequisites
 
 - **Windows 10 1809+ / Windows 11** (the app and tests are Windows-only).
-- **[ .NET 10 SDK (LTS)](https://dotnet.microsoft.com/download/dotnet/10.0)** (6.0.4xx recommended).
+- **[.NET 10 SDK (LTS)](https://dotnet.microsoft.com/download/dotnet/10.0)** .
 - Optional: [Visual Studio 2022](https://visualstudio.microsoft.com/) or VS Code + C# Dev Kit.
 - Optional: a TPM 2.0 and Windows Hello to exercise hardware features.
 
