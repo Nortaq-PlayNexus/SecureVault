@@ -61,11 +61,11 @@ Read [`docs/security.md`](docs/security.md) for the full design and
 
 | Threat | Mitigation |
 | --- | --- |
-| Lost/stolen device | Vault sealed with TPM-bound key; unlock requires master password or Windows Hello. |
-| Offline brute force | Strong key derivation (Argon2id-style) + rate limiting. |
-| Sync storage compromise | Vault is AES-256-GCM encrypted; plaintext is never written. |
+| Lost/stolen device | Intended TPM-backed key wrapping and Windows account protections; verify actual provider behavior. |
+| Offline brute force | Argon2id is documented; verify parameters and any rate-limiting implementation in code. |
+| Sync storage compromise | Sync is designed to transmit encrypted containers; verify all export and temporary-file paths. |
 | Clipboard snooping | Auto-clearing clipboard with configurable timeout. |
-| Malware reading process memory | Key material never held in managed memory for longer than needed; native buffer zeroing. |
+| Malware reading process memory | Not fully mitigated; unlocked-process memory is within the stated trust boundary. |
 
 See also our vulnerability disclosure policy in [`SECURITY.md`](SECURITY.md).
 
