@@ -5,7 +5,7 @@ Everything you need to build, test, debug, and publish SecureVault.
 ## Prerequisites
 
 - **Windows 10 1809+ / Windows 11** (the app and tests are Windows-only).
-- **[.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0)** (6.0.4xx recommended).
+- **[.NET 10 SDK (LTS)](https://dotnet.microsoft.com/download/dotnet/10.0)**.
 - Optional: [Visual Studio 2022](https://visualstudio.microsoft.com/) or VS Code + C# Dev Kit.
 - Optional: a TPM 2.0 and Windows Hello to exercise hardware features.
 
@@ -39,7 +39,7 @@ Both configurations must build with **0 warnings**. The solution uses
 ```powershell
 dotnet run --project src\SecureVault.App -c Debug
 # or launch the built exe:
-.\src\SecureVault.App\bin\Release\net6.0-windows10.0.19041.0\SecureVault.exe
+.\src\SecureVault.App\bin\Release\net10.0-windows10.0.19041.0\SecureVault.exe
 ```
 
 Vault data is created in `%LOCALAPPDATA%\SecureVault\vault.db` on first run. To reset

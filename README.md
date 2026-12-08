@@ -4,10 +4,10 @@
 
 # SECUREVAULT :: HARDWARE-BACKED PASSWORD MANAGER
 
-**A local-first, hardware-backed password manager for Windows.** AES-256-GCM encryption, Argon2id KDF, TPM-bound unlock, HIBP breach checking, and encrypted sync. No cloud. No account. No telemetry.
+**A local-first password manager for Windows.** Uses AES-256-GCM, Argon2id and optional TPM-backed key wrapping. Optional encrypted sync and backup use user-selected storage; consult the threat model for implementation details and limitations.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/STACK-.NET%20WPF-ffc430?style=flat-square&logo=dotnet&logoColor=ffc430&labelColor=0a0e1a" alt="dotnet"/>
+  <img src="https://img.shields.io/badge/STACK-.NET%2010%20WPF-ffc430?style=flat-square&logo=dotnet&logoColor=ffc430&labelColor=0a0e1a" alt="dotnet"/>
   <img src="https://img.shields.io/badge/CRYPTO-AES--256--GCM-B8FF1E?style=flat-square&labelColor=0a0e1a" alt="crypto"/>
   <img src="https://img.shields.io/badge/KDF-ARGON2id-00E5FF?style=flat-square&labelColor=0a0e1a" alt="kdf"/>
   <img src="https://img.shields.io/badge/HARDWARE-TPM%202.0-3dd5ff?style=flat-square&labelColor=0a0e1a" alt="tpm"/>
@@ -29,30 +29,28 @@ LINK .......... /SecureVault
 ## // 01 :: SIGNAL
 
 SecureVault is an offline-first WPF application that stores your passwords,
-secrets, and files in an encrypted vault that **never leaves your machine**.
-It offers optional sync and backup via user-chosen storage (folders, drives,
-cloud-synced directories), a cryptographic password generator, a local
-breach & phishing health scan, and a tamper-evident audit log.
+secrets, and files in a local encrypted vault. Optional sync and backup use
+user-selected storage and transmit encrypted containers. The app also provides
+a password generator, breach and phishing checks, and an audit log.
 
 ---
 
 ## Features
 
-- **Hardware-backed encryption** — the vault is sealed with a key bound to
-  your TPM 2.0 module. The master password or Windows Hello unlocks it; the
-  raw encryption key never exists outside your device.
+- **Hardware-backed key wrapping** — TPM-backed wrapping is available when supported;
+  fallback behavior depends on the configured provider and Windows environment.
 - **AES-256-GCM** per-item encryption with random nonces, all stored inside a
   versioned, tamper-evident vault format (`.svault`).
 - **Password generator** — cryptographically secure random passwords *and*
   EFF-style diceware passphrases, generated locally with a live entropy
   estimate.
-- **Breach & phishing scan** — your password hashes are checked locally and
-  k-anonymously against known breaches (e.g. HIBP's `k-anonymity` API). No
-  raw passwords ever leave the device.
+- **Breach & phishing scan** — the documented HIBP integration uses a k-anonymity
+  range protocol. Review the implementation and network tests before relying on
+  privacy guarantees.
 - **Optional sync & backup** — push an encrypted vault to any folder, drive,
   or cloud-synced directory you choose. No SecureVault account required.
-- **Tamper-evident audit log** — every vault action is chained with HMAC,
-  so log tampering is detectable.
+- **Tamper-evident audit log** — integrity chaining is intended to detect changes;
+  see the threat model and tests for the documented scope.
 - **Clipboard hygiene** — copied secrets are auto-cleared (configurable
   timeout, default 30 s).
 
@@ -63,11 +61,11 @@ Read [`docs/security.md`](docs/security.md) for the full design and
 
 | Threat | Mitigation |
 | --- | --- |
-| Lost/stolen device | Vault sealed with TPM-bound key; unlock requires master password or Windows Hello. |
-| Offline brute force | Strong key derivation (Argon2id-style) + rate limiting. |
-| Sync storage compromise | Vault is AES-256-GCM encrypted; plaintext is never written. |
+| Lost/stolen device | Intended TPM-backed key wrapping and Windows account protections; verify actual provider behavior. |
+| Offline brute force | Argon2id is documented; verify parameters and any rate-limiting implementation in code. |
+| Sync storage compromise | Sync is designed to transmit encrypted containers; verify all export and temporary-file paths. |
 | Clipboard snooping | Auto-clearing clipboard with configurable timeout. |
-| Malware reading process memory | Key material never held in managed memory for longer than needed; native buffer zeroing. |
+| Malware reading process memory | Not fully mitigated; unlocked-process memory is within the stated trust boundary. |
 
 See also our vulnerability disclosure policy in [`SECURITY.md`](SECURITY.md).
 
@@ -110,7 +108,7 @@ below are rendered from that exact palette.
 
 ## Development
 
-- **Prerequisites**: .NET 6 SDK or later, Windows 10/11.
+- **Prerequisites**:  .NET 10 SDK (LTS), Windows 10/11.
 - **Formatting & style**: [`.editorconfig`](.editorconfig) + `dotnet format`.
   Run `dotnet format SecureVault.sln --verify-no-changes` before pushing.
 - **Tests**: `dotnet test tests/SecureVault.Tests/SecureVault.Tests.csproj`.

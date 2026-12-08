@@ -27,12 +27,6 @@
     <VersionPrefix>1.0.0</VersionPrefix>
   </PropertyGroup>
 
-  <!-- .NET 6 SDK global settings -->
-  <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="8.0.0">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
+  <!-- Use the .NET 10 SDK's built-in analyzers at the configured latest level. -->
 
 </Project>
