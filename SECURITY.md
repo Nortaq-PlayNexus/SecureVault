@@ -17,11 +17,8 @@ case-by-case basis for severe, actively exploited vulnerabilities.
 
 **Please do not open a public issue for security vulnerabilities.**
 
-Report them privately via one of:
-
-- **GitHub Security Advisories** (preferred):
+Report them privately through:
   https://github.com/Nortaq-PlayNexus/SecureVault/security/advisories/new
-- **Email**: `security@securevault.example` (PGP key available on request)
 
 Please include:
 
